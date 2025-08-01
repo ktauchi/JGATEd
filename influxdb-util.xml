@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- vim: set ts=4: -->
+
+<Configuration status="WARN">
+	<Properties>
+		<Property name="logfile">/var/local/jpx/logs/influxdb-util.log</Property>
+		
+		<Property name="syslog-host" value="127.0.0.1" />
+		<Property name="syslog-port" value="514" />
+		<Property name="syslog-protocol" value="UDP" />
+		<Property name="syslog-ident" value="inflex" />
+		<Property name="syslog-local1" value="&lt;%level{TRACE=143, DEBUG=143, INFO=142, WARN=140, ERROR=139, Fatal=136}&gt;" />
+		<Property name="syslog-local2" value="&lt;%level{TRACE=151, DEBUG=151, INFO=150, WARN=148, ERROR=147, Fatal=144}&gt;" />
+		<Property name="syslog-local3" value="&lt;%level{TRACE=159, DEBUG=159, INFO=158, WARN=156, ERROR=155, Fatal=152}&gt;" />
+		<Property name="syslog-local4" value="&lt;%level{TRACE=167, DEBUG=167, INFO=166, WARN=164, ERROR=163, Fatal=160}&gt;" />
+		<Property name="syslog-local5" value="&lt;%level{TRACE=175, DEBUG=175, INFO=174, WARN=172, ERROR=171, Fatal=168}&gt;" />
+	</Properties>
+	
+	<Appenders>
+		<Console name="stdout" target="SYSTEM_OUT">
+			<PatternLayout charset="UTF-8" pattern="[%d{yyyy-MM-dd HH:mm:ss.SSS}] %level %logger - %msg%n" />
+		</Console>
+		
+		<Console name="stderr" target="SYSTEM_ERR">
+			<PatternLayout charset="UTF-8" pattern="[%d{yyyy-MM-dd HH:mm:ss.SSS}] %level %logger - %msg%n" />
+		</Console>
+	
+		<RollingFile name="rollingFile" fileName="${logfile}"
+		             filePattern="${logfile}-%d{yyyy-MM-dd}"
+		             filePermissions="rw-r--r--">
+			<PatternLayout charset="UTF-8" pattern="[%d{yyyy-MM-dd HH:mm:ss.SSS}] %level %logger{1.} - %msg%n" />
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true" maxRandomDelay="0" />
+			</Policies>
+		</RollingFile>
+		
+		<Socket name="local1" host="${syslog-host}" port="${syslog-port}" protocol="${syslog-protocol}">
+			<PatternLayout pattern="${syslog-local1}${syslog-ident}[%pid] %level %threadName(%threadId) %logger{1.} - %msg%n"/>
+		</Socket>
+		
+		<Socket name="local2" host="${syslog-host}" port="${syslog-port}" protocol="${syslog-protocol}">
+			<PatternLayout pattern="${syslog-local2}${syslog-ident}[%pid] %level %threadName(%threadId) %logger{1.} - %msg%n"/>
+		</Socket>
+		
+		<Socket name="local3" host="${syslog-host}" port="${syslog-port}" protocol="${syslog-protocol}">
+			<PatternLayout pattern="${syslog-local3}${syslog-ident}[%pid] %level %threadName(%threadId) %logger{1.} - %msg%n"/>
+		</Socket>
+		
+		<Socket name="local4" host="${syslog-host}" port="${syslog-port}" protocol="${syslog-protocol}">
+			<PatternLayout pattern="${syslog-local4}${syslog-ident}[%pid] %level %threadName(%threadId) %logger{1.} - %msg%n"/>
+		</Socket>
+		
+		<Socket name="local5" host="${syslog-host}" port="${syslog-port}" protocol="${syslog-protocol}">
+			<PatternLayout pattern="${syslog-local5}${syslog-ident}[%pid] %level %threadName(%threadId) %logger{1.} - %msg%n"/>
+		</Socket>
+		
+	</Appenders>
+	
+	<Loggers>
+		
+		<!--
+		<Logger name="org.apache.http" level="warn">
+		</Logger>
+		-->
+		<Logger name="io.netty" level="warn">
+		</Logger>
+		<Logger name="io.lettuce" level="warn">
+		</Logger>
+		<Logger name="reactor" level="warn">
+		</Logger>
+		<Root level="trace">
+			<!-- <AppenderRef ref="stdout"/> -->
+			<AppenderRef ref="rollingFile"/>
+			<!--
+			<AppenderRef ref="local1" />
+			<AppenderRef ref="local2" />
+			<AppenderRef ref="local3" />
+			<AppenderRef ref="local4" />
+			<AppenderRef ref="local5" />
+			-->
+		</Root>
+	</Loggers>
+</Configuration>
+

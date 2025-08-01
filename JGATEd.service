@@ -1,0 +1,18 @@
+[Unit]
+Description = JGATEd Service
+After = network.target
+
+[Service]
+Type = simple
+
+Environment = LOG4CXX_CONFIGURATION=/var/local/jpx/conf/JGATEd.xml
+
+ExecStart = /var/local/jpx/bin/JGATEd --config /var/local/jpx/conf/cmk05.ini
+ExecStop = /bin/kill -HUP $MAINPID
+
+User = jpx
+Group = jpx
+
+[Install]
+WantedBy = multi-user.target
+
